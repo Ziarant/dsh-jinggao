@@ -1,0 +1,4 @@
+# 净稿 bundle patch：把宿主插件插入当前 profile。浏览器半区由 package.json 的 dsh.client 声明。
+- insert:
+    - id: jinggao
+      name: 'dsh-jinggao'

@@ -1,0 +1,76 @@
+{
+  "name": "dsh-jinggao",
+  "version": "0.1.0",
+  "description": "净稿 · 对外定稿：为 DeepSeek Harness 的 Markdown / Word / Excel / PowerPoint / HTML / PDF 输出加一道本地成稿防线——去掉过程话术、针对本文件的操作说明、AI 声明与生成器痕迹，未完成的占位/批注/修订等会阻断交付。",
+  "license": "MIT",
+  "author": "dsh-jinggao contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ziarant/dsh-jinggao.git"
+  },
+  "homepage": "https://github.com/Ziarant/dsh-jinggao#readme",
+  "bugs": {
+    "url": "https://github.com/Ziarant/dsh-jinggao/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "test",
+    "scripts",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "document",
+    "deliverable",
+    "deliverable-cleanup",
+    "clean-copy",
+    "docx",
+    "pptx",
+    "xlsx",
+    "pdf"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

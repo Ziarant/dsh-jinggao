@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Clean copy">
+  <title>Clean copy</title>
+  <path d="M7.8 4.3h12.4l5.9 5.9v14.4a2.4 2.4 0 0 1-2.4 2.4H7.8a2.4 2.4 0 0 1-2.4-2.4V6.7a2.4 2.4 0 0 1 2.4-2.4z" fill="#F4FAF7" stroke="#1F6F68" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M20.2 4.3v5.9h5.9" fill="none" stroke="#1F6F68" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M11.2 14.1h8.7M11.2 18.5h6.2" fill="none" stroke="#6A9E97" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="25.2" cy="25.6" r="6.1" fill="#E76F51" stroke="#F4FAF7" stroke-width="1.5"/>
+  <path d="M22.3 25.7l1.9 1.9 3.6-3.9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

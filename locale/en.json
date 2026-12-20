@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Clean copy · External-ready output",
+    "description": "A Clean copy switch at the left of the composer tool row. When on, Markdown, Word, Excel, PowerPoint, HTML, and PDF files are delivered as external-ready final copy: process talk, file-operation instructions, AI disclaimers, draft labels, generator metadata, and AI-flavored document properties are removed. Placeholders, comments, tracked changes, speaker notes, hidden worksheets, and residue in PDFs block present and produce an actionable report. Local only; no network or extra model calls. Originals are backed up in the DSH data directory before rewriting and can be restored from the panel or with jinggao_restore. When off, output is untouched. Cleanup does not replace fact-checking, professional review, or an organization's compliance approval."
+  }
+}
