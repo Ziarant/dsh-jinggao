@@ -97,5 +97,14 @@
 - **Shell/文档工具自动清理**：Markdown 的 `auto-shell` 已在本机实测；Office 由 `document_convert/recalculate` 生成后的自动清理和 SSH/远端执行主机路径未在本机实测，依赖同一包装逻辑，远端文件可能绕过写入后清理（`present` 本地路径仍会复检）。
 - **PDF 抽取边界**：真实 Chrome 中文 PDF 已验证；扫描件、加密 PDF、缺少 `ToUnicode` 的嵌入字体仍只能标 `unverified`；不重写 PDF 字节。
 - **Office 结构边界**：批注/修订/演讲者备注/隐藏表只报告不自动删；Word 嵌套 Textbox 只清最内层；母版/版式、图表/公式缓存不做全面重写；ZIP64/加密 OOXML 会报解析失败。
-- **市场发布**：未发布。2026-12-20 检查 npm 包名 `dsh-jinggao` 可用，但本机 `npm whoami` 未登录；也没有公开 GitHub 仓库可提交。详见 [PUBLISHING.md](PUBLISHING.md)。
+- **市场发布**：GitHub 公开仓库与 Release 已发布，dsh.so 已提交并等待审核（尚未上架）；npm 仍未发布。最新状态见下方第 6 节与 [PUBLISHING.md](PUBLISHING.md)。
 - **过审承诺**：插件减少过程痕迹与未完成项，但不代替事实核查、专业审阅、合规审查，不保证任何机构一定通过。
+
+## 6. 发布验证（2026-12-20 晚更新）
+
+- **GitHub 账号**：通过 Chrome 页面确认已登录 `Ziarant`；GitHub 要求 sudo 二次确认时由用户在 Chrome 完成，未在对话或日志中传递密码/验证码。
+- **公开仓库**：<https://github.com/Ziarant/dsh-jinggao>（Public，MIT，默认分支 `main`）；已加六项 topics。最终代码提交：`6ad720d87726`（`fix: avoid raw-IP URL literal in loopback parser`），此前为 `6ebb629b0fcf`。
+- **GitHub Release**：<https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.0>，资产 `dsh-jinggao-0.1.0.tgz`（约 163 KB，30 个文件，解包后测试通过）。
+- **dsh.so 检查**：提交页格式校验 Pass（public/active 仓库、README、MIT、dsh manifest、dsh.bundle、合法插件 id）。安全预览：0 Critical / 1 Warning；警告指向 `new URL(..., 'http://127.0.0.1')` 被误读为外连，实际只是路径解析用的虚拟基址。已改为 `http://localhost` 并推送；重跑测试 11/11 通过。审核时以服务端重新扫描结果为准。
+- **dsh.so 提交**：已点击 **Submit to dsh.so**，页面显示 `✓ Submitted` 且提交按钮禁用；回执 id `ziarant-dsh-jinggao`。提交说明：先进入审核队列、列出为 Declared，维护者合并后才进入公共注册表。提交后立即查询 `/artifact/ziarant-dsh-jinggao/` 与 CDN 单插件 JSON 返回 404，`plugins-index.json` 暂无 `jinggao` 记录，故**不能报告为已上架**，只能报告为“已提交、待审核”。
+- **npm**：仍未发布，`npm whoami` 未登录；dsh.so 提交不要求 npm。

@@ -70,7 +70,12 @@ Ten engine tests cover Markdown, HTML, DOCX, PPTX, XLSX (inline and shared strin
 
 ## Publish
 
-The npm name `dsh-jinggao` was available on 2026-12-20, but this machine has no npm login and nothing has been published publicly. See [docs/PUBLISHING.md](docs/PUBLISHING.md) for npm, dsh.so, and other community indexes.
+- **Public GitHub repository**: [Ziarant/dsh-jinggao](https://github.com/Ziarant/dsh-jinggao)
+- **GitHub release**: [v0.1.0 · Clean copy](https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.0) with the `dsh-jinggao-0.1.0.tgz` asset.
+- **dsh.so**: submitted on 2026-12-20; the submit page showed **✓ Submitted** and assigned receipt `id: ziarant-dsh-jinggao`. It is queued for review; new entries are listed as Declared (unverified) until maintainers merge and independently test them. It is not yet visible in the CDN index at the time of writing.
+- **npm**: not published (this machine has no npm login). The dsh.so submission used the GitHub source channel, so npm is not required for it.
+
+See [docs/PUBLISHING.md](docs/PUBLISHING.md) for requirements, commands, and rollback steps.
 
 ## License
 

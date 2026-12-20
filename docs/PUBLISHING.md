@@ -1,13 +1,21 @@
 # 发布指南
 
-截至 2026-12-20，本目录是可直接安装的本地 DSH bundle，并已生成 `dsh-jinggao-0.1.0.tgz`（30 个文件，解包后 `npm run check` 与 11 个测试全部通过）。**尚未公开发布**：本机 `npm whoami` 报 `ENEEDAUTH`，也没有可用的 GitHub 仓库远程。以下为实际可执行的上架路径。
+截至 2026-12-20，本目录是可直接安装的 DSH bundle，并已生成 `dsh-jinggao-0.1.0.tgz`（30 个文件，解包后 `npm run check` 与 11 个测试全部通过）。
+
+## 当前发布状态（2026-12-20）
+
+- **GitHub**：已创建公开仓库 <https://github.com/Ziarant/dsh-jinggao>，代码已推送（`main`），topics 已加 `dsh-plugin`、`deepseek-harness`、`document`、`deliverable-cleanup`、`docx`、`pptx`。
+- **GitHub Release**：已发布 <https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.0>，附 `dsh-jinggao-0.1.0.tgz`。
+- **dsh.so**：已在 <https://www.dsh.so/submit/> 提交 GitHub 仓库。格式校验通过，回执 `✓ Submitted`，注册表 id `ziarant-dsh-jinggao`，正在审核队列。提交页提示：新条目先标 Declared（未验证），维护者合并前不保证公开展示；提交后立即查询 `/artifact/ziarant-dsh-jinggao/` 与 CDN 索引均尚未出现条目。预览安全扫描为 0 Critical / 1 Warning（启发式把回环 HTTP 地址解析误判为外连；源码已改为 `localhost` 解析基址并重跑测试，最终以服务端重新扫描为准）。
+- **npm**：本机 `npm whoami` 仍为 `ENEEDAUTH`，尚未执行 `npm publish`。本次 dsh.so 使用的是 GitHub 源码通道，npm 不是前置条件。
+
+以下保留为后续发版/更新到 npm 的完整步骤。
 
 ## 0. 发布前准备（需要你提供的账号/仓库）
 
-1. 在 GitHub 创建公开仓库（建议名 `dsh-jinggao`，MIT），把本目录提交并推送；给仓库加 topic `dsh-plugin`。
-2. 在 `package.json` 中补上真实的 `repository`、`homepage`、`bugs` 字段（当前刻意未编造）。
-3. 登录 npm：`npm login`，再 `npm whoami` 确认。
-4. 复核版权/作者：当前版权人为 `dsh-jinggao contributors`，可改成你的名字或组织。
+1. GitHub 仓库、topics、`repository`/`homepage`/`bugs` 字段与 v0.1.0 Release 已完成。
+2. 若要发 npm：登录 `npm login`，再 `npm whoami` 确认；本机当前未登录。
+3. 复核版权/作者：当前版权人为 `dsh-jinggao contributors`，可改成你的名字或组织。
 
 ## 1. 发布到 npm（其它市场的前提）
 

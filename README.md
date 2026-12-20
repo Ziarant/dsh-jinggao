@@ -230,7 +230,12 @@ python scripts\make-fixtures.py
 
 ## 发布到市场
 
-已在本地完成打包检查与发布材料。 `npm whoami` 显示本机未登录 npm，因此**尚未执行公开发布**；具体市场、门槛、提交入口与命令见 [docs/PUBLISHING.md](docs/PUBLISHING.md)。
+- **GitHub 公开仓库**：[Ziarant/dsh-jinggao](https://github.com/Ziarant/dsh-jinggao)
+- **GitHub Release**：[v0.1.0 · 净稿 Clean copy](https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.0)（附发布包 `dsh-jinggao-0.1.0.tgz`）
+- **dsh.so**：已于 2026-12-20 在提交页显示 **✓ Submitted**，进入审核队列；提交回执为 `id: ziarant-dsh-jinggao`。新增条目先列为 Declared（未验证），待维护者合并/独立实测，当前 CDN 检索尚未出现条目。
+- **npm**：尚未发布（本机未登录 npm）；本次 dsh.so 以 GitHub 源码通道提交，不依赖 npm。
+
+市场门槛、命令与回滚步骤见 [docs/PUBLISHING.md](docs/PUBLISHING.md)。
 
 ## 许可
 
