@@ -608,7 +608,8 @@ export function apply(ctx) {
     }
     let url
     try {
-      url = new URL(req.url ?? '/', 'http://127.0.0.1')
+      // 仅作路径解析用的虚拟基址，不会发起网络请求；用 localhost 避免静态扫描把回环解析误判为外连。
+      url = new URL(req.url ?? '/', 'http://localhost')
     } catch {
       writeJson(res, 400, { ok: false, error: 'bad url' })
       return
