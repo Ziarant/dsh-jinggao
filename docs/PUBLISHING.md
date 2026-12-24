@@ -1,11 +1,12 @@
 # 发布指南
 
-截至 2026-12-20，本目录是可直接安装的 DSH bundle，并已生成 `dsh-jinggao-0.1.0.tgz`（30 个文件，解包后 `npm run check` 与 11 个测试全部通过）。
+截至 2026-12-24，本目录是可直接安装的 DSH bundle，并已生成 `dsh-jinggao-0.1.1.tgz`（解包后 `npm run check` 与 14 个测试全部通过）。
 
 ## 当前发布状态（2026-12-20）
 
 - **GitHub**：已创建公开仓库 <https://github.com/Ziarant/dsh-jinggao>，代码已推送（`main`），topics 已加 `dsh-plugin`、`deepseek-harness`、`document`、`deliverable-cleanup`、`docx`、`pptx`。
-- **GitHub Release**：已发布 <https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.0>，附 `dsh-jinggao-0.1.0.tgz`。
+- **GitHub Release**：已发布 <https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.1>，附 `dsh-jinggao-0.1.1.tgz`；v0.1.0 保留为历史版本。
+- **v0.1.1 修订（2026-12-24）**：新增“文件定位/编制说明”类提示框与过程小节清理、对应反馈/核对依据/修订建议稿状态清理、提交前内部待办清理、Word 单格提示框整框移除、Markdown 管道行误判修复、`（建议）/（可选）` 占位符误报修复；验证记录见 [VERIFICATION.md](VERIFICATION.md) 第 7 节。
 - **dsh.so**：已在 <https://www.dsh.so/submit/> 提交 GitHub 仓库。格式校验通过，回执 `✓ Submitted`，注册表 id `ziarant-dsh-jinggao`，正在审核队列。提交页提示：新条目先标 Declared（未验证），维护者合并前不保证公开展示；提交后立即查询 `/artifact/ziarant-dsh-jinggao/` 与 CDN 索引均尚未出现条目。预览安全扫描为 0 Critical / 1 Warning（启发式把回环 HTTP 地址解析误判为外连；源码已改为 `localhost` 解析基址并重跑测试，最终以服务端重新扫描为准）。
 - **npm**：本机 `npm whoami` 仍为 `ENEEDAUTH`，尚未执行 `npm publish`。本次 dsh.so 使用的是 GitHub 源码通道，npm 不是前置条件。
 
@@ -13,7 +14,7 @@
 
 ## 0. 发布前准备（需要你提供的账号/仓库）
 
-1. GitHub 仓库、topics、`repository`/`homepage`/`bugs` 字段与 v0.1.0 Release 已完成。
+1. GitHub 仓库、topics、`repository`/`homepage`/`bugs` 字段与 v0.1.1 Release 已完成。
 2. 若要发 npm：登录 `npm login`，再 `npm whoami` 确认；本机当前未登录。
 3. 复核版权/作者：当前版权人为 `dsh-jinggao contributors`，可改成你的名字或组织。
 
@@ -26,7 +27,7 @@ cd D:\Harness\music\plugins\dsh-jinggao
 npm run check
 npm test
 npm pack --dry-run          # 检查打包清单，不应包含 test/.tmp 等
-npm version patch           # 或保持 0.1.0 首次发布
+npm version patch           # 当前已是 0.1.1；后续按语义化版本递增
 npm publish --access public
 ```
 
@@ -34,7 +35,7 @@ npm publish --access public
 
 ```powershell
 npm view dsh-jinggao version dist.tarball
-dsh plugin --profile desktop add dsh-jinggao@0.1.0
+dsh plugin --profile desktop add dsh-jinggao@0.1.1
 ```
 
 > 若公司使用私有 registry/scope，请相应改名为 `@scope/dsh-jinggao` 并保留 `publishConfig.access=public`（如公开发布）。
@@ -72,6 +73,6 @@ dsh plugin --profile desktop add dsh-jinggao@0.1.0
 
 ## 版本与回滚
 
-- 当前版本 `0.1.0`，`engines.dsh` 为 `^0.3.0-rc.2`（按本机实际运行版本下界声明）。
+- 当前版本 `0.1.1`，`engines.dsh` 为 `^0.3.0-rc.2`（按本机实际运行版本下界声明）。
 - 首次上线建议保留 `0.1.x` 补丁位处理扫描器/兼容反馈；每次发布前运行 `npm run check && npm test`。
 - 若 npm 发布后发现严重问题：`npm unpublish dsh-jinggao@x.y.z`（限发布后 72 小时内，且受 npm 政策限制）或立即发布修复版本并 `npm deprecate` 旧版本。

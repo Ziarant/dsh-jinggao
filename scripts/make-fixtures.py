@@ -42,6 +42,48 @@ def make_docx() -> None:
     doc.save(OUT / "dirty-docx.docx")
 
 
+def make_positioning_docx() -> None:
+    """Regression fixture shaped like a real registration document:
+    a one-cell “文件定位” callout table plus feedback/basis header lines and
+    a separate “编制说明” section. Domain content and a real data table must survive.
+    """
+    doc = Document()
+    doc.add_paragraph("牙科种植用钻注册申报资料 · CH1.5 产品列表配套说明")
+    doc.add_paragraph("型号规格划分说明")
+    doc.add_paragraph("修订建议稿")
+    doc.add_paragraph("对应反馈：CH1.5 产品列表（预审查反馈第3条）　|　编制日期：2026年12月24日")
+    doc.add_paragraph("核对依据：《1.5 产品列表20261110》《2.3.1 申报产品各型号间区别》《3.4.2 产品技术要求》附录A/C")
+
+    callout = doc.add_table(rows=1, cols=1)
+    callout.cell(0, 0).text = "文件定位"
+    callout.cell(0, 0).add_paragraph(
+        "本文件是CH1.5产品列表前置《型号规格划分说明》的修订建议，依据现行资料中可核实的型号、规格、工作端型式、使用形式与尺寸数据编制。"
+    )
+    callout.cell(0, 0).add_paragraph(
+        "使用形式、工作端型式取自2.3.1《申报产品各型号间区别》，型号规格及D/L/L1数值取自20261110产品列表及3.4.2技术要求。"
+    )
+    callout.cell(0, 0).add_paragraph(
+        "正式提交前，规格命名口径及D05-C第二直径定义、公差应由研发、注册、质量部门共同确认，并与CH3.4.2附录A/C、CH5.3说明书附录A、CH5.2标签及申请表型号规格附页保持同一数据源。"
+    )
+
+    doc.add_paragraph("一、划分原则")
+    doc.add_paragraph("型号按“组件名称 + 预期用途 + 工作端结构型式”划分。现行产品由8类组件构成，共10个型号、65个规格。")
+    data = doc.add_table(rows=2, cols=2)
+    data.cell(0, 0).text = "型号"
+    data.cell(0, 1).text = "规格"
+    data.cell(1, 0).text = "D04-C"
+    data.cell(1, 1).text = "D×L"
+    doc.add_paragraph("1.3 规格书写规则建议")
+    doc.add_paragraph("建议规格列统一采用“D×L”（建议），长度单位（可选）按需列明。")
+
+    doc.add_paragraph("编制说明")
+    doc.add_paragraph("本文件是CH1.5产品列表前置《型号规格划分说明》的修订建议，依据现行资料中可核实的型号、规格、工作端型式、使用形式与尺寸数据编制。")
+    doc.add_paragraph("使用形式、工作端型式取自2.3.1《申报产品各型号间区别》，型号规格及D/L/L1数值取自20261110产品列表及3.4.2技术要求。")
+    doc.add_paragraph("正式提交前，规格命名口径及D05-C第二直径定义、公差应由研发、注册、质量部门共同确认，并与CH3.4.2附录A/C保持同一数据源。")
+    doc.add_paragraph("结论：型号与规格按本说明划分。")
+    doc.save(OUT / "dirty-positioning.docx")
+
+
 def make_pptx() -> None:
     prs = Presentation()
     slide = prs.slides.add_slide(prs.slide_layouts[1])
@@ -106,6 +148,7 @@ def make_xlsx() -> None:
 
 if __name__ == "__main__":
     make_docx()
+    make_positioning_docx()
     make_pptx()
     make_xlsx()
     print(f"fixtures written to {OUT}")

@@ -1,6 +1,6 @@
 {
   "name": "dsh-jinggao",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "净稿 · 对外定稿：为 DeepSeek Harness 的 Markdown / Word / Excel / PowerPoint / HTML / PDF 输出加一道本地成稿防线——去掉过程话术、针对本文件的操作说明、AI 声明与生成器痕迹，未完成的占位/批注/修订等会阻断交付。",
   "license": "MIT",
   "author": "dsh-jinggao contributors",

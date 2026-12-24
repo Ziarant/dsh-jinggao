@@ -60,9 +60,52 @@ test('sentence planner removes process framing but preserves facts and legitimat
 test('placeholder classifier blocks real gaps without flagging narrative mentions', () => {
   const narrative = '客户反馈中提到的“待补充”事项已关闭，复核记录已归档。'
   assert.equal(planText(narrative).findings.some((f) => f.severity === 'blocker'), false)
+  for (const editorialAsides of ['（建议）', '（可选）', '建议采用D×L（建议），长度单位（可选）按需列明。']) {
+    assert.equal(planText(editorialAsides).findings.some((f) => f.severity === 'blocker'), false, editorialAsides)
+  }
   for (const realGap of ['待补充', '项目状态：待补充', '本页数据待补充', '备注：请根据实际情况修改。', '提示：此处填写公司全称。']) {
     assert.equal(planText(realGap).findings.some((f) => f.severity === 'blocker'), true, realGap)
   }
+  for (const realGap of ['（请填写公司名称）', '（待补充）', '（此处填写日期）']) {
+    assert.equal(planText(realGap).findings.some((f) => f.severity === 'blocker'), true, realGap)
+  }
+})
+
+test('Markdown: removes document-positioning section and preparation header without breaking pipe tables or domain hints', () => {
+  const input = [
+    '# 型号规格划分说明',
+    '',
+    '修订建议稿',
+    '',
+    '对应反馈：CH1.5 产品列表（预审查反馈第3条）　|　编制日期：2026年12月24日',
+    '',
+    '核对依据：《1.5 产品列表20261110》《2.3.1 申报产品各型号间区别》',
+    '',
+    '## 文件定位',
+    '',
+    '本文件是CH1.5产品列表前置《型号规格划分说明》的修订建议，依据现行资料中可核实的型号、规格、工作端型式、使用形式与尺寸数据编制。',
+    '',
+    '使用形式、工作端型式取自2.3.1《申报产品各型号间区别》，型号规格及D/L/L1数值取自20261110产品列表及3.4.2技术要求。',
+    '',
+    '正式提交前，规格命名口径及D05-C第二直径定义、公差应由研发、注册、质量部门共同确认，并与CH3.4.2附录A/C保持同一数据源。',
+    '',
+    '## 划分原则',
+    '',
+    '型号按组件划分。建议规格采用D×L（建议），长度单位（可选）按需列明。',
+    '',
+    '| 型号 | 规格 |',
+    '| --- | --- |',
+    '| D04-C | D×L |',
+    '',
+  ].join('\n')
+  const result = cleanMarkdown(input)
+  assert.match(result.text, /^# 型号规格划分说明\n\n## 划分原则\n\n型号按组件划分。建议规格采用D×L（建议），长度单位（可选）按需列明。\n\n\| 型号 \| 规格 \|\n\| --- \| --- \|\n\| D04-C \| D×L \|\n$/)
+  assert.doesNotMatch(result.text, /修订建议稿|对应反馈|核对依据|文件定位|正式提交前|编制日期|取自2\.3\.1/)
+  const codes = new Set(result.findings.filter((f) => f.severity === 'removed').map((f) => f.code))
+  for (const code of ['draft-status-zh', 'doc-header-meta-zh', 'meta-heading-section', 'doc-positioning-zh', 'source-mapping-zh', 'pre-submission-consistency-zh']) {
+    assert.equal(codes.has(code), true, code)
+  }
+  assert.equal(result.findings.some((f) => f.severity === 'blocker'), false)
 })
 
 test('Markdown: strips front matter/comment/process section/AI notice; keeps data, source and code; blocks placeholders', () => {
@@ -144,6 +187,25 @@ test('HTML: removes generator meta, comments, empty-shell heading and residue; k
   assert.equal(blocker.code, 'placeholder-token')
 })
 
+test('HTML: removes document-positioning blocks and status/header lines, keeps domain hints and tables', () => {
+  const input = '<h1>型号规格划分说明</h1>'
+    + '<p>修订建议稿</p><p>对应反馈：CH1.5 产品列表（预审查反馈第3条）</p><p>核对依据：现行产品资料</p>'
+    + '<h2>文件定位</h2>'
+    + '<p>本文件是CH1.5产品列表前置《型号规格划分说明》的修订建议，依据现行资料中可核实的型号、规格、工作端型式、使用形式与尺寸数据编制。</p>'
+    + '<p>使用形式、工作端型式取自2.3.1《申报产品各型号间区别》，型号规格及D/L/L1数值取自20261110产品列表及3.4.2技术要求。</p>'
+    + '<p>正式提交前，规格命名口径及D05-C第二直径定义、公差应由研发、注册、质量部门共同确认，并与CH3.4.2附录A/C保持同一数据源。</p>'
+    + '<h2>划分原则</h2><p>型号按组件划分。建议规格采用D×L（建议），长度单位（可选）按需列明。</p>'
+    + '<table><tr><th>型号</th><th>规格</th></tr><tr><td>D04-C</td><td>D×L</td></tr></table>'
+  const result = cleanHtml(input)
+  assert.match(result.text, /<h1>型号规格划分说明<\/h1><h2>划分原则<\/h2><p>型号按组件划分。建议规格采用D×L（建议），长度单位（可选）按需列明。<\/p><table>/)
+  assert.doesNotMatch(result.text, /修订建议稿|对应反馈|核对依据|文件定位|正式提交前|取自2\.3\.1/)
+  const codes = new Set(result.findings.map((f) => f.code))
+  for (const code of ['draft-status-zh', 'doc-header-meta-zh', 'doc-positioning-zh', 'source-mapping-zh', 'pre-submission-consistency-zh', 'orphan-meta-heading']) {
+    assert.equal(codes.has(code), true, code)
+  }
+  assert.equal(result.findings.some((f) => f.severity === 'blocker'), false)
+})
+
 test('DOCX: cleans paragraphs and metadata, keeps bold run, backs up original, and blocks leftover placeholder', () => {
   const { dir, target } = copyFixture('dirty-docx.docx')
   const original = readFileSync(target)
@@ -169,6 +231,31 @@ test('DOCX: cleans paragraphs and metadata, keeps bold run, backs up original, a
   const app = entries.get('docProps/app.xml')
   assert.doesNotMatch(app, /<Application>|<AppVersion>|<Template>/)
   assert.ok(report.findings.some((f) => f.code === 'orphan-meta-heading'))
+})
+
+test('DOCX: removes a one-cell 文件定位 callout table and meta sections, keeps the data table and (建议)/(可选) prose', () => {
+  const { target } = copyFixture('dirty-positioning.docx')
+  const report = processFile(target, { write: true, strict: true })
+  assert.equal(report.status, 'cleaned')
+  assert.equal(report.blocked, false)
+  assert.equal(report.summary.blockers, 0)
+  const codes = new Set(report.findings.map((f) => f.code))
+  assert.equal(codes.has('meta-callout-table'), true)
+  assert.equal(codes.has('draft-status-zh'), true)
+  assert.equal(codes.has('doc-header-meta-zh'), true)
+  const entries = new Map(readZip(readFileSync(target)).map((e) => [e.name, e.data.toString('utf8')]))
+  const documentXml = entries.get('word/document.xml')
+  const visible = xmlText(documentXml, 'w:t')
+  assert.match(visible, /一、划分原则/)
+  assert.match(visible, /现行产品由8类组件构成，共10个型号、65个规格。/)
+  assert.match(visible, /1\.3 规格书写规则建议/)
+  assert.match(visible, /建议规格列统一采用“D×L”（建议），长度单位（可选）按需列明。/)
+  assert.match(visible, /结论：型号与规格按本说明划分。/)
+  assert.doesNotMatch(visible, /修订建议稿|对应反馈|核对依据|文件定位|编制说明|正式提交前|取自2\.3\.1|本文件是CH1\.5/)
+  const tableCount = (documentXml.match(/<w:tbl>/g) ?? []).length + (documentXml.match(/<w:tbl\s/g) ?? []).length
+  assert.equal(tableCount, 1, 'only the real model/spec data table should remain')
+  assert.match(visible, /D04-C/)
+  assert.match(visible, /D×L/)
 })
 
 test('PPTX: cleans slide text and metadata, preserves zip integrity, and blocks notes + placeholder', () => {

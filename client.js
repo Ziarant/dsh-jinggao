@@ -22,7 +22,7 @@ window.__ModuleLoader__.load({
       audit: 'api/dsh-jinggao/audit',
       restore: 'api/dsh-jinggao/restore',
     }
-    const PLUGIN_VERSION = '0.1.0'
+    const PLUGIN_VERSION = '0.1.1'
     const CSS_TAG_ID = `${NS}.css`
     const FETCH_TIMEOUT_MS = 20000
     const POLL_MS = 2600

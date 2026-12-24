@@ -2,7 +2,7 @@
 
 **Keep the process in the workspace; ship only the finished document.**
 
-DeepSeek Harness plugin · v0.1.0 · DSH `^0.3.0-rc.2` · Node ≥ 20 · MIT · No runtime dependencies, network calls, or extra model calls.
+DeepSeek Harness plugin · v0.1.1 · DSH `^0.3.0-rc.2` · Node ≥ 20 · MIT · No runtime dependencies, network calls, or extra model calls.
 GitHub: [Ziarant/dsh-jinggao](https://github.com/Ziarant/dsh-jinggao)
 
 Clean copy puts a switch at the left of the composer tool row. When on, Markdown, Word, Excel, PowerPoint, HTML, and PDF outputs are treated as **external-ready final copy**: process talk, instructions for editing this file, AI disclaimers, draft labels, and generator metadata are removed automatically. Unfinished placeholders, comments, tracked changes, speaker notes, hidden worksheets, and residue in PDFs block `present` with an actionable report.
@@ -17,9 +17,9 @@ Public search on 2026-12-20 found `dsh-finalize` as the closest plugin (Office t
 
 | Format | Automatic cleanup | Blocking / review |
 | --- | --- | --- |
-| Markdown `.md/.markdown` | Process sentences, file-operation notes, AI disclaimers, draft labels, YAML generator fields, internal comments, hollow process sections | Placeholders / TODOs / fill-in prompts |
+| Markdown `.md/.markdown` | Process sentences, file-operation notes, AI disclaimers, draft/revision-status labels, YAML generator fields, internal comments, `文件定位/编制说明` process sections, feedback/basis header lines, pipe tables preserved | Placeholders / TODOs / fill-in prompts; ordinary `（建议）`/`（可选）` asides are not placeholders |
 | HTML `.html/.htm` | Visible prose, whole residue blocks, hollow headings, internal comments, generator meta | Placeholders; runtime/script output is out of scope |
-| Word `.docx` | Cross-run sentence removal with formatting kept; author/app/custom metadata; template thumbnail | Placeholders, comments, tracked changes (blockers); hidden text (warning) |
+| Word `.docx` | Cross-run sentence removal with formatting kept; whole one-cell `文件定位/编制说明` callout tables removed (including shading/borders); emptied paragraphs/tables cleaned; author/app/custom metadata; template thumbnail | Placeholders, comments, tracked changes (blockers); hidden text (warning) |
 | PowerPoint `.pptx` | Slide and chart text; metadata | Placeholders, speaker notes, comments (blockers); hidden slides (warning) |
 | Excel `.xlsx` | sharedStrings and inline strings; metadata | Placeholders, comments, hidden worksheets (blockers); external-link cache (warning) |
 | PDF `.pdf` | Read-only text-layer + Info metadata audit | Residue or AI metadata blocks; scanned/encrypted/unreadable PDFs are reported as **unverified**, never as passed |
@@ -57,7 +57,7 @@ npm run check
 npm test
 ```
 
-Ten engine tests cover Markdown, HTML, DOCX, PPTX, XLSX (inline and shared strings), PDF, metadata, backups, batches, placeholder classification, and directory collection. One host-wiring integration test covers the switch, prompt section, post-write cleanup, `present` gate, check tool, audit route, restore, and off state (eleven tests total). See [docs/VERIFICATION.md](docs/VERIFICATION.md) for the live verification log and known gaps.
+Thirteen engine tests cover Markdown, HTML, DOCX, PPTX, XLSX (inline and shared strings), PDF, metadata, backups, batches, placeholder classification, document-positioning callouts, and directory collection. One host-wiring integration test covers the switch, prompt section, post-write cleanup, `present` gate, check tool, audit route, restore, and off state (fourteen tests total). See [docs/VERIFICATION.md](docs/VERIFICATION.md) for the live verification log and known gaps.
 
 ## Limitations
 
@@ -71,8 +71,8 @@ Ten engine tests cover Markdown, HTML, DOCX, PPTX, XLSX (inline and shared strin
 ## Publish
 
 - **Public GitHub repository**: [Ziarant/dsh-jinggao](https://github.com/Ziarant/dsh-jinggao)
-- **GitHub release**: [v0.1.0 · Clean copy](https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.0) with the `dsh-jinggao-0.1.0.tgz` asset.
-- **dsh.so**: submitted on 2026-12-20; the submit page showed **✓ Submitted** and assigned receipt `id: ziarant-dsh-jinggao`. It is queued for review; new entries are listed as Declared (unverified) until maintainers merge and independently test them. It is not yet visible in the CDN index at the time of writing.
+- **GitHub release**: [v0.1.1 · Clean copy](https://github.com/Ziarant/dsh-jinggao/releases/tag/v0.1.1) with the `dsh-jinggao-0.1.1.tgz` asset; v0.1.0 remains available as history.
+- **dsh.so**: submitted on 2026-12-20; the submit page showed **✓ Submitted** and assigned receipt `id: ziarant-dsh-jinggao`. It is queued for review; new entries are listed as Declared (unverified) until maintainers merge and independently test them. The v0.1.1 fix has been pushed to GitHub; whether the pending listing shows the new version depends on dsh.so review/sync.
 - **npm**: not published (this machine has no npm login). The dsh.so submission used the GitHub source channel, so npm is not required for it.
 
 See [docs/PUBLISHING.md](docs/PUBLISHING.md) for requirements, commands, and rollback steps.
